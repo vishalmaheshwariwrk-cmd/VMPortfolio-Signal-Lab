@@ -519,3 +519,60 @@ body.journey-ready {
     max-height: 420px;
   }
 }
+
+
+/* Review fixes 2026-10-06 */
+/* Opaque, blurred header so scrolling panels stop showing through the nav. */
+.signal-portfolio .site-header {
+  background: #07090df2;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+/* Keep the hero foot clear of the fixed journey caption and motion toggle. */
+.signal-portfolio .hero-actions {
+  margin-top: 36px;
+  max-width: min(1000px, calc(100% - 340px));
+}
+.signal-portfolio .hero-foot {
+  padding-right: 190px;
+}
+.journey-ready .journey-caption {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.journey-ready.past-hero .journey-caption {
+  opacity: 1;
+}
+/* Arrow stays on the same line as its link text. */
+.project-bottom > a,
+.text-link {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  /* Icon-only motion toggle on phones so it stops covering content. */
+  .journey-ready .motion-toggle {
+    top: 14px;
+    bottom: auto;
+    right: 118px;
+    z-index: 35;
+    min-width: 44px;
+    padding: 8px 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .journey-ready .motion-toggle .motion-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .signal-portfolio .hero-actions {
+    max-width: none;
+  }
+  .signal-portfolio .hero-foot {
+    padding-right: 0;
+    padding-bottom: 64px;
+  }
+}

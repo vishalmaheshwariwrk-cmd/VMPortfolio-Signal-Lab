@@ -34,9 +34,11 @@ function setMotion(paused) {
   motionPaused = paused;
   document.body.classList.toggle("motion-paused", paused);
   if (motionButton) {
-    motionButton.textContent = paused
-      ? "Play signal motion ↗"
-      : "Pause signal motion Ⅱ";
+    const label = paused ? "Play signal motion" : "Pause signal motion";
+    motionButton.innerHTML =
+      '<span class="motion-label">' + label + "</span> " +
+      '<span aria-hidden="true">' + (paused ? "▶" : "Ⅱ") + "</span>";
+    motionButton.setAttribute("aria-label", label);
     motionButton.setAttribute("aria-pressed", String(paused));
   }
   document.dispatchEvent(
@@ -112,3 +114,9 @@ if (printButton) {
   printButton.hidden = false;
   printButton.addEventListener("click", () => window.print());
 }
+
+// Show the journey caption only once the visitor has scrolled past the hero foot.
+const markPastHero = () =>
+  document.body.classList.toggle("past-hero", scrollY > 160);
+addEventListener("scroll", markPastHero, { passive: true });
+markPastHero();
