@@ -797,10 +797,230 @@
           evidence.
         </p>
       </section>
+      <section class="section shell" id="passion">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Passion projects</div>
+            <h2>Things I build<br />for myself.</h2>
+          </div>
+          <p class="section-intro">
+            Apps I designed, built and shipped end to end. Each one started as
+            a problem in my own week.
+          </p>
+        </div>
+        <div class="app-list">
+          <article class="app-card">
+            <figure class="app-shot">
+              <img
+                src="images/apps/roundhouse.png"
+                width="657"
+                height="343"
+                decoding="async"
+                alt="Roundhouse's window: app tiles for a recipe site, a notes API, a portfolio and an image resizer, with the Notes API running and its live logs on the right."
+              />
+              <figcaption class="mono">
+                From the Roundhouse website’s working model, with made-up
+                projects
+              </figcaption>
+            </figure>
+            <div class="app-body">
+              <div class="app-intro">
+                <div class="project-meta mono">
+                  <span class="case-number">A /</span
+                  ><span>Desktop app · Windows 10/11 · v1.2.0</span>
+                </div>
+                <h3>Roundhouse: one launcher for everything I build.</h3>
+                <p>
+                  Starts, stops and watches all my local web apps, desktop tools,
+                  hosted sites and background services from one window, with
+                  live logs, restart on crash and a quick launcher on
+                  Ctrl+Alt+Space. Claude Code and Codex can add a finished
+                  project to it on their own.
+                </p>
+                <div class="project-bottom">
+                  <div class="tags">
+                    <span class="tag">Electron</span><span class="tag">Node.js</span
+                    ><span class="tag">MCP</span
+                    ><span class="tag">Release signing</span>
+                  </div>
+                  <a href="https://roundhouse.nutmegboard.chatgpt.site/"
+                    >Visit Roundhouse <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+              <div class="app-how">
+                <h4 class="mono">How it’s built</h4>
+                <ul class="app-build">
+                  <li>
+                    <strong>Electron and Node.js.</strong> The main process runs
+                    and supervises child processes, checks ports, and reads CPU,
+                    memory and Git status for each app.
+                  </li>
+                  <li>
+                    <strong>MCP server.</strong> AI coding agents can list, add
+                    and start apps through the Model Context Protocol. Control
+                    runs over a local named pipe, so nothing listens on the
+                    network.
+                  </li>
+                  <li>
+                    <strong>Signed self-updates.</strong> Packaged with
+                    electron-builder into a one-click installer. Each release is
+                    signed, and the app checks the installer’s SHA-512 before it
+                    installs an update.
+                  </li>
+                  <li>
+                    <strong>Sync between PCs.</strong> The app list travels
+                    through any synced folder, with the newest edit of each entry
+                    winning.
+                  </li>
+                  <li>
+                    <strong>Interface.</strong> Plain HTML, CSS and JavaScript
+                    with its own design system, a tray menu and full keyboard
+                    control.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="app-card">
+            <figure class="app-shot">
+              <img
+                src="images/apps/budgetingez.png"
+                width="718"
+                height="460"
+                decoding="async"
+                alt="The BudgetingEZ dashboard for July 2026: monthly spend, income, net cash flow, savings and transfers, a 12-month spending chart and the top spending categories. Amounts are blurred."
+              />
+              <figcaption class="mono">
+                Live app · amounts blurred for privacy
+              </figcaption>
+            </figure>
+            <div class="app-body">
+              <div class="app-intro">
+                <div class="project-meta mono">
+                  <span class="case-number">B /</span
+                  ><span>Web app · Private</span>
+                </div>
+                <h3>BudgetingEZ: my bank statements, without the spreadsheet.</h3>
+                <p>
+                  Replaced the Google Sheet I used to update by hand. It reads
+                  Maybank and CIMB PDF statements, lets each user review and
+                  categorise their transactions, matches transfers between their
+                  own accounts so nothing is counted twice, tracks claimable
+                  expenses, and shows monthly and yearly spending.
+                </p>
+                <div class="project-bottom">
+                  <div class="tags">
+                    <span class="tag">Python</span><span class="tag">Django</span
+                    ><span class="tag">OCR</span><span class="tag">Encryption</span
+                    ><span class="tag">CI/CD</span>
+                  </div>
+                  <span class="app-private mono">Private app</span>
+                </div>
+              </div>
+              <div class="app-how">
+                <h4 class="mono">How it’s built</h4>
+                <ul class="app-build">
+                  <li>
+                    <strong>Django 5.2 and Python 3.12.</strong> Server-rendered
+                    pages with light JavaScript, multi-user with strict data
+                    isolation, installable as a PWA.
+                  </li>
+                  <li>
+                    <strong>Statement parsing and OCR.</strong> pypdf reads text
+                    statements; PDF.js and Tesseract.js read scanned statements
+                    and screenshots in the browser. Files stay in memory and are
+                    never stored.
+                  </li>
+                  <li>
+                    <strong>Categorisation.</strong> A seed dictionary plus fuzzy
+                    merchant matching that learns from past choices, with
+                    optional Gemini suggestions that see descriptions only, never
+                    amounts or accounts.
+                  </li>
+                  <li>
+                    <strong>Encrypted storage.</strong> Each user’s data is
+                    encrypted with Fernet and kept in Appwrite, with an encrypted
+                    Git backup, so it survives the free host wiping its disk.
+                  </li>
+                  <li>
+                    <strong>Shipping.</strong> Hosted on Render. GitHub Actions
+                    runs 187 tests, migration checks and a secret scan on every
+                    push.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="app-card">
+            <figure class="app-shot">
+              <img
+                src="images/apps/fitnessdash.png"
+                width="800"
+                height="500"
+                decoding="async"
+                alt="FitnessDash's Training page: a Pull Day workout expanded, comparing each exercise's volume, heaviest weight and reps with the previous session."
+              />
+              <figcaption class="mono">Live app</figcaption>
+            </figure>
+            <div class="app-body">
+              <div class="app-intro">
+                <div class="project-meta mono">
+                  <span class="case-number">C /</span
+                  ><span>Web app · Private</span>
+                </div>
+                <h3>FitnessDash: all my training data in one place.</h3>
+                <p>
+                  Pulls my gym workouts from Lyfta and health metrics from my
+                  Zepp watch into one dashboard. Every exercise is compared with
+                  the last time I did it, so progress shows at a glance,
+                  alongside my routines, a workout calendar and a 12-week target.
+                </p>
+                <div class="project-bottom">
+                  <div class="tags">
+                    <span class="tag">Nuxt</span><span class="tag">TypeScript</span
+                    ><span class="tag">APIs</span><span class="tag">Wearables</span
+                    ><span class="tag">SQLite</span>
+                  </div>
+                  <span class="app-private mono">Private app</span>
+                </div>
+              </div>
+              <div class="app-how">
+                <h4 class="mono">How it’s built</h4>
+                <ul class="app-build">
+                  <li>
+                    <strong>Nuxt 4, Vue 3 and TypeScript.</strong> Nuxt UI
+                    components, installable as a PWA.
+                  </li>
+                  <li>
+                    <strong>API integration.</strong> Nitro server routes proxy
+                    and cache the Lyfta API, with SQLite (better-sqlite3) as the
+                    store.
+                  </li>
+                  <li>
+                    <strong>Wearable data.</strong> A Zepp OS mini app I wrote
+                    for my watch sends steps, heart rate and sleep through the
+                    phone to a key-protected ingest endpoint.
+                  </li>
+                  <li>
+                    <strong>Workout analysis.</strong> Volume, heaviest set and
+                    reps for every exercise, compared session to session.
+                  </li>
+                  <li>
+                    <strong>Hosting.</strong> JWT sign-in on Render, with the
+                    database snapshotted to GitHub so data survives free-tier
+                    restarts.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="section shell" id="process">
         <div class="process-heading">
           <div>
-            <div class="eyebrow">02 / How I work</div>
+            <div class="eyebrow">03 / How I work</div>
             <h2>From a better question<br />to a clearer answer.</h2>
           </div>
           <p>
@@ -839,7 +1059,7 @@
       <section class="section shell" id="capabilities">
         <div class="section-head">
           <div>
-            <div class="eyebrow">03 / Capabilities</div>
+            <div class="eyebrow">04 / Capabilities</div>
             <h2>A connected toolkit.</h2>
           </div>
           <p class="section-intro">
@@ -898,7 +1118,7 @@
       <section class="section shell" id="about">
         <div class="career-layout">
           <div>
-            <div class="eyebrow">04 / The journey</div>
+            <div class="eyebrow">05 / The journey</div>
             <h2>Systems thinking.<br />Research roots.</h2>
             <p class="career-intro">
               My path grew from Business Information Systems and academic
@@ -994,7 +1214,7 @@
       <section class="section shell" id="evidence">
         <div class="section-head">
           <div>
-            <div class="eyebrow">05 / Research & credentials</div>
+            <div class="eyebrow">06 / Research & credentials</div>
             <h2>Depth behind the work.</h2>
           </div>
           <a href="research.html" class="text-link">Research archive ↗</a>
@@ -1068,7 +1288,7 @@
       </section>
     </main>
     <section class="contact shell" id="contact" aria-labelledby="contact-title">
-      <div class="eyebrow">06 / Let’s connect</div>
+      <div class="eyebrow">07 / Let’s connect</div>
       <div class="contact-scene-row">
         <h2 id="contact-title">
           Have a measurement<br />problem <em>worth<br />investigating?</em>

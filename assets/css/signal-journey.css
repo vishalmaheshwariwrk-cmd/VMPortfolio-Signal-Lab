@@ -321,6 +321,16 @@ body.journey-ready {
 .signal-portfolio .project-art {
   background: #030b1370;
 }
+.signal-portfolio .app-card {
+  background: #09121a9c;
+  border-color: #354455;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.signal-portfolio .app-shot {
+  background: #030b1370;
+  border-color: #354455;
+}
 .signal-portfolio .project-card.compact {
   grid-template-columns: 1fr 180px;
 }
