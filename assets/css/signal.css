@@ -698,6 +698,14 @@ button:disabled {
   font-size: 13px;
   margin-top: 14px;
 }
+.timeline-item p a {
+  color: var(--cyan);
+  border-bottom: 1px solid #73e7ff66;
+}
+.timeline-item p a:hover {
+  color: var(--pink);
+  border-color: var(--pink);
+}
 .education {
   margin-top: 18px;
   padding-top: 28px;
