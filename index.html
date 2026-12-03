@@ -941,13 +941,14 @@
                   </li>
                   <li>
                     <strong>Encrypted storage.</strong> Each user’s data is
-                    encrypted with Fernet and kept in Appwrite, with an encrypted
-                    Git backup, so it survives the free host wiping its disk.
+                    encrypted with Fernet before it reaches a managed cloud
+                    database, with a second encrypted backup, so nothing is
+                    lost when the server restarts.
                   </li>
                   <li>
-                    <strong>Shipping.</strong> Hosted on Render. GitHub Actions
-                    runs 187 tests, migration checks and a secret scan on every
-                    push.
+                    <strong>Shipping.</strong> Continuous deployment, with
+                    GitHub Actions running 187 tests, migration checks and a
+                    secret scan on every push.
                   </li>
                 </ul>
               </div>
@@ -1008,8 +1009,8 @@
                     reps for every exercise, compared session to session.
                   </li>
                   <li>
-                    <strong>Hosting.</strong> JWT sign-in on Render, with the
-                    database snapshotted to GitHub so data survives free-tier
+                    <strong>Deployment.</strong> JWT sign-in, with the
+                    database snapshotted to off-server storage so data survives
                     restarts.
                   </li>
                 </ul>
@@ -1020,12 +1021,12 @@
             <figure class="app-shot">
               <img
                 src="images/apps/snvtched.jpg"
-                width="786"
-                height="481"
+                width="1440"
+                height="645"
                 decoding="async"
-                alt="The SNVTCHED shop page: three corsets, Tokyo sheer mesh, Vienna lace and Brooklyn denim, each with size options, colour swatches and a price in ringgit."
+                alt="The SNVTCHED homepage: the brand name in large white serif letters over a dark photo, with the tagline Made to be seen and a Shop the drop link."
               />
-              <figcaption class="mono">Live site · shop page</figcaption>
+              <figcaption class="mono">Live site · homepage</figcaption>
             </figure>
             <div class="app-body">
               <div class="app-intro">
@@ -1046,7 +1047,7 @@
                     <span class="tag">WordPress</span
                     ><span class="tag">WooCommerce</span
                     ><span class="tag">Theme development</span
-                    ><span class="tag">Hosting</span>
+                    ><span class="tag">Site administration</span>
                   </div>
                   <a href="https://snvtched.com/"
                     >Visit SNVTCHED <span aria-hidden="true">↗</span></a
@@ -1067,9 +1068,9 @@
                     typography, colours and page layouts.
                   </li>
                   <li>
-                    <strong>Hosting and backend.</strong> I manage the site on
-                    Hostinger and run the WordPress backend, including plugins
-                    and updates.
+                    <strong>Backend.</strong> I run the WordPress backend
+                    end to end, including plugins, updates and the hosting
+                    environment.
                   </li>
                   <li>
                     <strong>Store essentials.</strong> Policy pages for
